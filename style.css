@@ -6,27 +6,26 @@
 }
 
 body {
-    background: #000;
+    background: black;
     overflow: hidden;
 }
 
 #scene {
     width: 100vw;
     height: 100vh;
-    background: #000;
+    background: black;
     position: relative;
     overflow: hidden;
+    cursor: pointer;
 }
 
-
-#spider,
 .spider {
     position: absolute;
     width: 150px;
     height: 150px;
     object-fit: contain;
+    pointer-events: none;
 }
-
 
 #exit {
     position: fixed;
@@ -37,9 +36,5 @@ body {
     background: #900;
     border: none;
     cursor: pointer;
-    z-index: 10;
-}
-
-#exit:hover {
-    background: red;
+    z-index: 100;
 }
