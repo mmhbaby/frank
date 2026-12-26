@@ -1,0 +1,43 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    overflow: hidden;
+}
+
+#scene {
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+}
+
+#spider {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    transition: left 0.5s ease, top 0.5s ease;
+}
+
+#exit {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    padding: 10px 20px;
+    color: white;
+    background: #900;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+}
+
+#exit:hover {
+    background: red;
+}
