@@ -15,54 +15,64 @@
 
     <button id="exit">EXIT</button>
 
-    <script>
-        const spider = document.getElementById("spider");
-        const scene = document.getElementById("scene");
-        const exit = document.getElementById("exit");
+    
+<script>
+    const spider = document.getElementById("spider");
+    const scene = document.getElementById("scene");
+    const exit = document.getElementById("exit");
 
-        function moveSpider() {
-            const maxX = window.innerWidth - spider.offsetWidth;
-            const maxY = window.innerHeight - spider.offsetHeight;
+    function addSpider() {
+        const newSpider = document.createElement("img");
 
-            spider.style.left = Math.random() * Math.max(0, maxX) + "px";
-            spider.style.top = Math.random() * Math.max(0, maxY) + "px";
+        newSpider.src = "spider.png";
+        newSpider.alt = "Frank";
+        newSpider.className = "spider";
+
+        const maxX = window.innerWidth - 150;
+        const maxY = window.innerHeight - 150;
+
+        newSpider.style.left =
+            Math.random() * Math.max(0, maxX) + "px";
+
+        newSpider.style.top =
+            Math.random() * Math.max(0, maxY) + "px";
+
+        scene.appendChild(newSpider);
+    }
+
+    // প্রথম ছবি
+    addSpider();
+
+    // প্রতি ০.৫ সেকেন্ডে নতুন ছবি
+    setInterval(addSpider, 500);
+
+    document.addEventListener("keydown", async (event) => {
+        if (event.key === "Insert") window.insertPressed = true;
+        if (event.key === "End") window.endPressed = true;
+
+        if (window.insertPressed && window.endPressed) {
+            await document.exitFullscreen?.();
         }
+    });
 
-        moveSpider();
+    document.addEventListener("keyup", (event) => {
+        if (event.key === "Insert") window.insertPressed = false;
+        if (event.key === "End") window.endPressed = false;
+    });
 
-        setInterval(moveSpider, 1500);
+    exit.addEventListener("click", async () => {
+        if (document.fullscreenElement) {
+            await document.exitFullscreen();
+        }
+    });
 
-        document.addEventListener("keydown", async (event) => {
-            if (event.key === "Insert") {
-                window.insertPressed = true;
-            }
+    scene.addEventListener("click", async () => {
+        if (!document.fullscreenElement) {
+            await scene.requestFullscreen();
+        }
+    });
+</script>
 
-            if (event.key === "End") {
-                window.endPressed = true;
-            }
-
-            if (window.insertPressed && window.endPressed) {
-                await document.exitFullscreen?.();
-            }
-        });
-
-        document.addEventListener("keyup", (event) => {
-            if (event.key === "Insert") window.insertPressed = false;
-            if (event.key === "End") window.endPressed = false;
-        });
-
-        exit.addEventListener("click", async () => {
-            if (document.fullscreenElement) {
-                await document.exitFullscreen();
-            }
-        });
-
-        scene.addEventListener("click", async () => {
-            if (!document.fullscreenElement) {
-                await scene.requestFullscreen();
-            }
-        });
-    </script>
 
 </body>
 </html>
