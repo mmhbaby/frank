@@ -9,70 +9,77 @@
 </head>
 <body>
 
-    <main id="scene">
-        <img id="spider" src="spider.png" alt="Frank">
-    </main>
+    <main id="scene"></main>
 
     <button id="exit">EXIT</button>
 
-    
-<script>
-    const spider = document.getElementById("spider");
-    const scene = document.getElementById("scene");
-    const exit = document.getElementById("exit");
+    <script>
+        const scene = document.getElementById("scene");
+        const exit = document.getElementById("exit");
 
-    function addSpider() {
-        const newSpider = document.createElement("img");
+        const maxImages = 30;
 
-        newSpider.src = "spider.png";
-        newSpider.alt = "Frank";
-        newSpider.className = "spider";
+        function addSpider() {
+            const img = document.createElement("img");
 
-        const maxX = window.innerWidth - 150;
-        const maxY = window.innerHeight - 150;
+            img.src = "spider.png";
+            img.className = "spider";
+            img.alt = "Frank";
 
-        newSpider.style.left =
-            Math.random() * Math.max(0, maxX) + "px";
+            const size = 150;
+            const maxX = Math.max(0, window.innerWidth - size);
+            const maxY = Math.max(0, window.innerHeight - size);
 
-        newSpider.style.top =
-            Math.random() * Math.max(0, maxY) + "px";
+            img.style.left = Math.random() * maxX + "px";
+            img.style.top = Math.random() * maxY + "px";
 
-        scene.appendChild(newSpider);
-    }
+            scene.appendChild(img);
 
-    // প্রথম ছবি
-    addSpider();
-
-    // প্রতি ০.৫ সেকেন্ডে নতুন ছবি
-    setInterval(addSpider, 500);
-
-    document.addEventListener("keydown", async (event) => {
-        if (event.key === "Insert") window.insertPressed = true;
-        if (event.key === "End") window.endPressed = true;
-
-        if (window.insertPressed && window.endPressed) {
-            await document.exitFullscreen?.();
+            // সর্বোচ্চ ৩০টি ছবি রাখবে
+            while (scene.children.length > maxImages) {
+                scene.removeChild(scene.firstElementChild);
+            }
         }
-    });
 
-    document.addEventListener("keyup", (event) => {
-        if (event.key === "Insert") window.insertPressed = false;
-        if (event.key === "End") window.endPressed = false;
-    });
+        // প্রথম ছবি
+        addSpider();
 
-    exit.addEventListener("click", async () => {
-        if (document.fullscreenElement) {
-            await document.exitFullscreen();
-        }
-    });
+        // প্রতি ০.৫ সেকেন্ডে নতুন ছবি
+        setInterval(addSpider, 500);
 
-    scene.addEventListener("click", async () => {
-        if (!document.fullscreenElement) {
-            await scene.requestFullscreen();
-        }
-    });
-</script>
+        // Fullscreen চালু
+        scene.addEventListener("click", async () => {
+            if (!document.fullscreenElement) {
+                await scene.requestFullscreen();
+            }
+        });
 
+        // Exit button
+        exit.addEventListener("click", async () => {
+            if (document.fullscreenElement) {
+                await document.exitFullscreen();
+            }
+        });
+
+        // Insert + End চাপলে fullscreen থেকে বের হবে
+        const pressedKeys = new Set();
+
+        document.addEventListener("keydown", async (event) => {
+            pressedKeys.add(event.key);
+
+            if (
+                pressedKeys.has("Insert") &&
+                pressedKeys.has("End") &&
+                document.fullscreenElement
+            ) {
+                await document.exitFullscreen();
+            }
+        });
+
+        document.addEventListener("keyup", (event) => {
+            pressedKeys.delete(event.key);
+        });
+    </script>
 
 </body>
 </html>
